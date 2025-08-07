@@ -1,20 +1,26 @@
+// App.tsx - Updated with BLE Provider
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import TabNavigation from './src/components/common/TabNavigation';
+import { DataProvider } from './src/contexts/DataContext';
+import { FunctionBlocksProvider } from './src/contexts/FunctionBlocksContext';
+import { BLEProvider } from './src/contexts/BLEContext';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <BLEProvider>
+        <DataProvider>
+          <FunctionBlocksProvider>
+            <NavigationContainer>
+              <TabNavigation />
+              <StatusBar style="auto" />
+            </NavigationContainer>
+          </FunctionBlocksProvider>
+        </DataProvider>
+      </BLEProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
